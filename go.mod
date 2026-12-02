@@ -1,6 +1,6 @@
 module github.com/jxsl13/slogrus
 
-go 1.21
+go 1.23.10
 
 require github.com/sirupsen/logrus v1.9.4
 

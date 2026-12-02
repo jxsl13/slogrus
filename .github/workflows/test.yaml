@@ -64,11 +64,3 @@ jobs:
 
       - name: Code Coverage
         run: go test -timeout 1800s -race -count=1 -covermode=atomic -coverprofile=coverage.out ./...
-
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v5
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./coverage.out
-          fail_ci_if_error: false
-          verbose: false

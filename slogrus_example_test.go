@@ -10,7 +10,7 @@ import (
 	"github.com/sirupsen/logrus"
 )
 
-func ExampleLogger() {
+func ExampleNewHandler() {
 	log := logrus.New()
 	log.SetOutput(os.Stdout)
 	log.SetLevel(logrus.DebugLevel)
@@ -24,7 +24,7 @@ func ExampleLogger() {
 	slog.Error("error message", "key", "value")
 }
 
-func ExampleDefaultLogger() {
+func ExampleNewHandler_defaultLogger() {
 	// global package
 	slog.SetDefault(slog.New(slogrus.NewHandler(logrus.StandardLogger(), nil)))
 
@@ -34,7 +34,7 @@ func ExampleDefaultLogger() {
 	slog.Error("error message", "key", "value")
 }
 
-func ExampleJSONLogger() {
+func ExampleNewHandler_jsonLogger() {
 	log := logrus.New()
 	log.SetFormatter(&logrus.JSONFormatter{TimestampFormat: time.RFC3339Nano})
 
